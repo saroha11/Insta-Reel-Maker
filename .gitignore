@@ -8,3 +8,4 @@ video/out/
 reels/*/out.mp4
 reels/*/voice.mp3
 .env
+reels/*/raw/
