@@ -1,0 +1,17 @@
+# Astbal v3 - Hinglish, female voice (Bella). Captions = Roman text; voice reads "say" (Devanagari) for natural Hindi.
+# Facts: astbal.in + owner (horses Arya & Calypso King, pet friendly, AQI under 20, activities). Route: OSRM ~87 km / ~1 hr.
+Gurugram se bas ek ghante ki drive. | say: गुरुग्राम से बस एक घंटे की ड्राइव। | card: GURUGRAM → ASTBAL | map: route
+Shehar ka shor peeche, saamne Astbal. | say: शहर का शोर पीछे, सामने अस्तबल। | card: ESCAPE THE CITY | clip: raw/IMG_4360.MOV@16.5
+Welcome to Astbal! | say: वेलकम टू अस्तबल! | card: WELCOME TO ASTBAL | doors: raw/IMG_4360.MOV@26.8 | clip: raw/IMG_4362.MOV@4.2
+Sabse pehle swagat karte hain humare dogs. | say: सबसे पहले स्वागत करते हैं हमारे डॉग्स। | card: PET FRIENDLY | clip: raw/IMG_4362.MOV@0, raw/IMG_4362.MOV@18.2
+Apne pets bhi saath laaiye. | say: अपने पेट्स भी साथ लाइए। | card: BRING YOUR PETS | clip: raw/IMG_4363.MOV@10
+Khula farm, hari ghaas, phoolon ke raaste. | say: खुला फार्म, हरी घास, फूलों के रास्ते। | card: GREEN EVERYWHERE | clip: raw/IMG_4362.MOV@6.5, raw/IMG_4363.MOV@17.5
+Yahan AQI bees se bhi kam hai. | say: यहाँ एक्यूआई बीस से भी कम है। | card: AQI UNDER 20 | clip: raw/IMG_4365.MOV@18.5
+Delhi ki smog se door, khul ke saans lijiye. | say: दिल्ली की स्मॉग से दूर, खुल के सांस लीजिए। | card: BREATHE FREE | clip: raw/IMG_4365.MOV@22.5
+Proper arena mein horse riding seekhiye, | say: प्रॉपर एरीना में हॉर्स राइडिंग सीखिए, | card: HORSE RIDING ARENA | clip: raw/IMG_4365.MOV@9.5, raw/IMG_4350.MOV@5
+Arya aur Calypso King ke saath. | say: आर्या और कैलिप्सो किंग के साथ। | card: MEET ARYA & CALYPSO KING | clip: raw/IMG_4362.MOV@13.2, raw/IMG_4365.MOV@32.2
+Subah field walk, guava picking, pottery class, aur desi khana. | say: सुबह फील्ड वॉक, ग्वावा पिकिंग, पॉटरी क्लास, और देसी खाना। | card: MORNING FIELD WALKS / GUAVA PICKING / POTTERY CLASS / DESI KHANA | clip: raw/IMG_4360.MOV@3, raw/IMG_4349.MOV@3, raw/IMG_4365.MOV@0.2, raw/IMG_4360.MOV@13
+Poora farm, sirf aapke group ke liye. | say: पूरा फार्म, सिर्फ़ आपके ग्रुप के लिए। | card: YOUR OWN PRIVATE FARM | clip: raw/IMG_4352.MOV@0, raw/IMG_4352.MOV@6, raw/IMG_4352.MOV@8.3
+Raat ko party, birthday aur bonfire! | say: रात को पार्टी, बर्थडे और बोनफायर! | card: PARTIES · BIRTHDAYS · BONFIRES | clip: raw/IMG_4366.MOV@11, raw/IMG_4366.MOV@20.5, raw/IMG_4366.MOV@26.9
+No hour of life is wasted that is spent in the saddle. | card: ASTBAL | clip: raw/IMG_4361.MOV@0
+Abhi book kariye, astbal dot in par. | say: अभी बुक करिए, अस्तबल डॉट इन पर। | card: BOOK: ASTBAL.IN | clip: raw/IMG_4366.MOV@19

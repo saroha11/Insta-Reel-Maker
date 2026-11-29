@@ -10,3 +10,4 @@ reels/*/voice.mp3
 .env
 reels/*/raw
 reels/*/*.mp4
+reels/*/doors*.jpg

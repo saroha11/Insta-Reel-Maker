@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  Easing,
   Img,
   OffthreadVideo,
   Sequence,
@@ -12,6 +13,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Beat, ReelSpec, Word } from "./types";
+import { MapIntro } from "./MapIntro";
 
 // Instagram UI covers everything outside this box on a 1080x1920 frame.
 const SAFE = { top: 230, bottom: 1440, right: 230, left: 60 };
@@ -40,12 +42,21 @@ const Visual: React.FC<{ beat: Beat; index: number; spec: ReelSpec }> = ({ beat,
   const panX = interpolate(frame, [0, len], index % 2 ? [-20, 20] : [20, -20]);
   const fadeIn = interpolate(frame, [0, 4], [0, 1], { extrapolateRight: "clamp" });
 
+  if (beat.map && spec.map) {
+    return <MapIntro map={spec.map} durationInFrames={Math.round(beat.dur * fps)} />;
+  }
+
   if (beat.visual) {
     const src = staticFile(beat.visual);
     return (
       <AbsoluteFill style={{ opacity: fadeIn }}>
         {isVideo(beat.visual) ? (
-          <OffthreadVideo src={src} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <OffthreadVideo
+            src={src}
+            muted={!spec.clipVolume}
+            volume={spec.clipVolume ?? 0}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
         ) : (
           <Img
             src={src}
@@ -68,11 +79,48 @@ const Visual: React.FC<{ beat: Beat; index: number; spec: ReelSpec }> = ({ beat,
   return <AbsoluteFill style={{ background: `linear-gradient(${angle}deg, ${a}, ${b})`, opacity: fadeIn }} />;
 };
 
-const Card: React.FC<{ text: string; accent: string; hook: boolean }> = ({ text, accent, hook }) => {
+// Two halves of a still (a closed gate) swing open like doors, revealing the beat underneath.
+const Doors: React.FC<{ image: string }> = ({ image }) => {
+  const frame = useCurrentFrame();
+  const { fps, width } = useVideoConfig();
+  const p = interpolate(frame, [0.15 * fps, 1.0 * fps], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.cubic),
+  });
+  if (p >= 1) return null;
+  const half = (side: "left" | "right"): React.CSSProperties => ({
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    [side]: 0,
+    width: width / 2,
+    backgroundImage: `url(${staticFile(image)})`,
+    backgroundSize: `${width}px 100%`,
+    backgroundPosition: side === "left" ? "left top" : "right top",
+    transformOrigin: side === "left" ? "left center" : "right center",
+    transform: `perspective(1400px) rotateY(${(side === "left" ? 1 : -1) * p * 95}deg)`,
+    boxShadow: `0 0 ${60 * p}px rgba(0,0,0,${0.6 * p})`,
+  });
+  return (
+    <AbsoluteFill>
+      <div style={half("left")} />
+      <div style={half("right")} />
+    </AbsoluteFill>
+  );
+};
+
+const Card: React.FC<{ text: string; accent: string; hook: boolean; beatFrames: number }> = ({ text, accent, hook, beatFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  // "A / B / C" shows one card per equal slice of the beat (matches multi-clip beats).
+  const segs = text.split(" / ");
+  const segLen = beatFrames / segs.length;
+  const idx = Math.min(segs.length - 1, Math.floor(frame / segLen));
+  const local = frame - idx * segLen;
+  text = segs[idx];
   // The hook card is up at frame 1 (no entrance), the rest pop in.
-  const s = hook ? 1 : spring({ frame, fps, config: { damping: 14, mass: 0.6 } });
+  const s = hook && idx === 0 ? 1 : spring({ frame: local, fps, config: { damping: 14, mass: 0.6 } });
   return (
     <div
       style={{
@@ -105,10 +153,11 @@ const Card: React.FC<{ text: string; accent: string; hook: boolean }> = ({ text,
   );
 };
 
-const Captions: React.FC<{ words: Word[]; accent: string }> = ({ words, accent }) => {
+const Captions: React.FC<{ words: Word[]; accent: string; hideIn?: Beat[] }> = ({ words, accent, hideIn = [] }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
+  if (hideIn.some((b) => t >= b.start && t < b.start + b.dur)) return null; // e.g. the map intro
   const i = words.findIndex((w) => t >= w.start && t < w.end);
   if (i < 0) return null;
   // Groups of up to 3 words that never cross the end of a sentence.
@@ -159,11 +208,16 @@ export const Reel: React.FC<{ spec: ReelSpec }> = ({ spec }) => {
       {spec.beats.map((b, i) => (
         <Sequence key={i} from={Math.round(b.start * fps)} durationInFrames={Math.max(1, Math.round(b.dur * fps))}>
           <Visual beat={b} index={i} spec={spec} />
-          {b.card ? <Card text={b.card} accent={accent} hook={i === 0} /> : null}
+          {b.doorsImage ? <Doors image={b.doorsImage} /> : null}
+          {b.card ? <Card text={b.card} accent={accent} hook={i === 0} beatFrames={Math.round(b.dur * fps)} /> : null}
         </Sequence>
       ))}
-      {spec.captions !== false ? <Captions words={words} accent={accent} /> : null}
-      {spec.audio ? <Audio src={staticFile(spec.audio)} /> : null}
+      {spec.captions !== false ? <Captions words={words} accent={accent} hideIn={spec.beats.filter((b) => b.map)} /> : null}
+      {spec.audio ? (
+        <Sequence from={Math.round((spec.audioOffset ?? 0) * fps)}>
+          <Audio src={staticFile(spec.audio)} />
+        </Sequence>
+      ) : null}
       {spec.music ? <Audio src={staticFile(spec.music)} volume={spec.musicVolume ?? 0.12} /> : null}
     </AbsoluteFill>
   );

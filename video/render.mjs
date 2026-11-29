@@ -15,7 +15,7 @@ const outIdx = args.indexOf("--out");
 const out = outIdx >= 0 ? path.resolve(args[outIdx + 1]) : path.join(dir, "out.mp4");
 
 const spec = JSON.parse(readFileSync(path.join(dir, "reel.json"), "utf8"));
-for (const f of [spec.audio, spec.music, ...spec.beats.map((b) => b.visual)].filter(Boolean)) {
+for (const f of [spec.audio, spec.music, spec.map?.image, ...spec.beats.map((b) => b.visual), ...spec.beats.map((b) => b.doorsImage)].filter(Boolean)) {
   if (!existsSync(path.join(dir, f))) {
     console.error(`missing file referenced in reel.json: ${f}`);
     process.exit(1);
