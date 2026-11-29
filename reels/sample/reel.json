@@ -2,7 +2,7 @@
   "fps": 30,
   "accent": "#FFD400",
   "captions": true,
-  "audio": null,
+  "audio": "voice.mp3",
   "music": null,
   "beats": [
     {
@@ -10,56 +10,303 @@
       "card": "5 HOURS -> 20 MIN",
       "prompt": "exhausted freelancer at a laptop at 2am, moody blue light, cinematic",
       "start": 0.0,
-      "dur": 2.7
+      "dur": 2.47
     },
     {
       "text": "Now it takes twenty minutes.",
       "card": "20 MINUTES",
       "prompt": "clock spinning fast on a clean desk, bright morning light",
-      "start": 2.7,
-      "dur": 1.97
+      "start": 2.47,
+      "dur": 2.24
     },
     {
       "text": "Here is the one template I use.",
       "card": "THE TEMPLATE",
       "prompt": "single sheet of paper glowing on a dark desk, top-down",
-      "start": 4.67,
-      "dur": 2.7
+      "start": 4.71,
+      "dur": 2.26
     },
     {
       "text": "Section one: the problem in their words.",
       "card": "1. THEIR PROBLEM",
       "prompt": "client talking on a video call, notes being written",
-      "start": 7.37,
-      "dur": 2.7
+      "start": 6.97,
+      "dur": 3.47
     },
     {
       "text": "Section two: three options with prices.",
       "card": "2. THREE OPTIONS",
       "prompt": "three price cards side by side, minimal studio",
-      "start": 10.07,
-      "dur": 2.33
+      "start": 10.44,
+      "dur": 3.6
     },
     {
       "text": "Section three: one next step.",
       "card": "3. ONE NEXT STEP",
       "prompt": "hand pressing a single green button, close up",
-      "start": 12.4,
-      "dur": 1.97
+      "start": 14.04,
+      "dur": 2.54
     },
     {
       "text": "That is it. Twenty minutes.",
       "card": "20 MIN. DONE.",
       "prompt": "freelancer closing laptop and smiling, golden hour",
-      "start": 14.37,
-      "dur": 1.97
+      "start": 16.58,
+      "dur": 2.96
     },
     {
       "text": "Comment TEMPLATE and I will send it.",
       "card": "COMMENT \"TEMPLATE\"",
       "prompt": "phone screen with comment notifications popping up",
-      "start": 16.34,
-      "dur": 2.7
+      "start": 19.54,
+      "dur": 3.56
+    }
+  ],
+  "words": [
+    {
+      "w": "Proposals",
+      "start": 0.0,
+      "end": 0.604
+    },
+    {
+      "w": "used",
+      "start": 0.673,
+      "end": 0.871
+    },
+    {
+      "w": "to",
+      "start": 0.894,
+      "end": 0.94
+    },
+    {
+      "w": "take",
+      "start": 0.987,
+      "end": 1.173
+    },
+    {
+      "w": "me",
+      "start": 1.207,
+      "end": 1.3
+    },
+    {
+      "w": "five",
+      "start": 1.358,
+      "end": 1.625
+    },
+    {
+      "w": "hours.",
+      "start": 1.649,
+      "end": 2.148
+    },
+    {
+      "w": "Now",
+      "start": 2.473,
+      "end": 2.635
+    },
+    {
+      "w": "it",
+      "start": 2.694,
+      "end": 2.752
+    },
+    {
+      "w": "takes",
+      "start": 2.786,
+      "end": 2.995
+    },
+    {
+      "w": "twenty",
+      "start": 3.053,
+      "end": 3.355
+    },
+    {
+      "w": "minutes.",
+      "start": 3.402,
+      "end": 3.901
+    },
+    {
+      "w": "Here",
+      "start": 4.714,
+      "end": 4.888
+    },
+    {
+      "w": "is",
+      "start": 4.923,
+      "end": 4.992
+    },
+    {
+      "w": "the",
+      "start": 5.039,
+      "end": 5.108
+    },
+    {
+      "w": "one",
+      "start": 5.178,
+      "end": 5.352
+    },
+    {
+      "w": "template",
+      "start": 5.387,
+      "end": 5.735
+    },
+    {
+      "w": "I",
+      "start": 5.77,
+      "end": 5.805
+    },
+    {
+      "w": "use.",
+      "start": 5.898,
+      "end": 6.269
+    },
+    {
+      "w": "Section",
+      "start": 6.966,
+      "end": 7.338
+    },
+    {
+      "w": "one:",
+      "start": 7.419,
+      "end": 7.79
+    },
+    {
+      "w": "the",
+      "start": 8.173,
+      "end": 8.278
+    },
+    {
+      "w": "problem",
+      "start": 8.336,
+      "end": 8.707
+    },
+    {
+      "w": "in",
+      "start": 8.777,
+      "end": 8.87
+    },
+    {
+      "w": "their",
+      "start": 8.94,
+      "end": 9.16
+    },
+    {
+      "w": "words.",
+      "start": 9.218,
+      "end": 9.741
+    },
+    {
+      "w": "Section",
+      "start": 10.437,
+      "end": 10.809
+    },
+    {
+      "w": "two:",
+      "start": 10.855,
+      "end": 11.32
+    },
+    {
+      "w": "three",
+      "start": 11.923,
+      "end": 12.167
+    },
+    {
+      "w": "options",
+      "start": 12.214,
+      "end": 12.539
+    },
+    {
+      "w": "with",
+      "start": 12.574,
+      "end": 12.69
+    },
+    {
+      "w": "prices.",
+      "start": 12.736,
+      "end": 13.34
+    },
+    {
+      "w": "Section",
+      "start": 14.036,
+      "end": 14.385
+    },
+    {
+      "w": "three:",
+      "start": 14.443,
+      "end": 14.814
+    },
+    {
+      "w": "one",
+      "start": 15.023,
+      "end": 15.232
+    },
+    {
+      "w": "next",
+      "start": 15.267,
+      "end": 15.453
+    },
+    {
+      "w": "step.",
+      "start": 15.476,
+      "end": 15.882
+    },
+    {
+      "w": "That",
+      "start": 16.579,
+      "end": 16.8
+    },
+    {
+      "w": "is",
+      "start": 16.846,
+      "end": 16.939
+    },
+    {
+      "w": "it.",
+      "start": 17.009,
+      "end": 17.299
+    },
+    {
+      "w": "Twenty",
+      "start": 17.995,
+      "end": 18.286
+    },
+    {
+      "w": "minutes.",
+      "start": 18.332,
+      "end": 18.843
+    },
+    {
+      "w": "Comment",
+      "start": 19.54,
+      "end": 19.981
+    },
+    {
+      "w": "TEMPLATE",
+      "start": 20.677,
+      "end": 21.304
+    },
+    {
+      "w": "and",
+      "start": 21.455,
+      "end": 21.653
+    },
+    {
+      "w": "I",
+      "start": 21.769,
+      "end": 21.838
+    },
+    {
+      "w": "will",
+      "start": 21.92,
+      "end": 22.059
+    },
+    {
+      "w": "send",
+      "start": 22.105,
+      "end": 22.303
+    },
+    {
+      "w": "it.",
+      "start": 22.361,
+      "end": 22.802
     }
   ]
 }
