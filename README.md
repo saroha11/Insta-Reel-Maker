@@ -61,6 +61,14 @@ A beat with no visual gets an animated gradient, so you can render a draft at an
 - **faster-whisper** (optional): word timings from your own recording. `pip install faster-whisper`.
 - **Remotion + FFmpeg**: rendering.
 
+## Keys & credits
+
+This repo contains **no accounts, keys or credits**. Everyone who uses it brings their own:
+
+- **OpenArt** is used through *your own* OpenArt connection or account. Cloning this repo gives you prompts, not anyone else's credits.
+- **ElevenLabs** reads `ELEVENLABS_API_KEY` from your environment at run time and never writes it to disk.
+- Never commit keys. `.env` is gitignored. Put secrets in environment variables only.
+
 ## Credits
 
 The `skills/ig-*` skills and `templates/voice.md` come from
