@@ -1,0 +1,9 @@
+# One beat per line. Fields after "|": card (on-screen text), prompt (for OpenArt), visual (a file in this folder)
+Proposals used to take me five hours. | card: 5 HOURS -> 20 MIN | prompt: exhausted freelancer at a laptop at 2am, moody blue light, cinematic
+Now it takes twenty minutes. | card: 20 MINUTES | prompt: clock spinning fast on a clean desk, bright morning light
+Here is the one template I use. | card: THE TEMPLATE | prompt: single sheet of paper glowing on a dark desk, top-down
+Section one: the problem in their words. | card: 1. THEIR PROBLEM | prompt: client talking on a video call, notes being written
+Section two: three options with prices. | card: 2. THREE OPTIONS | prompt: three price cards side by side, minimal studio
+Section three: one next step. | card: 3. ONE NEXT STEP | prompt: hand pressing a single green button, close up
+That is it. Twenty minutes. | card: 20 MIN. DONE. | prompt: freelancer closing laptop and smiling, golden hour
+Comment TEMPLATE and I will send it. | card: COMMENT "TEMPLATE" | prompt: phone screen with comment notifications popping up

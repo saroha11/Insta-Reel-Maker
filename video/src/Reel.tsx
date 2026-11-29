@@ -1,0 +1,170 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Audio,
+  Img,
+  OffthreadVideo,
+  Sequence,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import type { Beat, ReelSpec, Word } from "./types";
+
+// Instagram UI covers everything outside this box on a 1080x1920 frame.
+const SAFE = { top: 230, bottom: 1440, right: 230, left: 60 };
+const FONT = "'Inter', 'Helvetica Neue', Arial, sans-serif";
+
+export const reelDuration = (spec: ReelSpec, fps: number) => {
+  const end = Math.max(1, ...spec.beats.map((b) => b.start + b.dur));
+  return Math.ceil((end + 0.4) * fps);
+};
+
+const isVideo = (f: string) => /\.(mp4|mov|webm|m4v)$/i.test(f);
+
+// No word timings from Whisper? Spread each beat's words evenly across it.
+export const wordsFromBeats = (beats: Beat[]): Word[] =>
+  beats.flatMap((b) => {
+    const ws = b.text.split(/\s+/).filter(Boolean);
+    const step = b.dur / Math.max(1, ws.length);
+    return ws.map((w, i) => ({ w, start: b.start + i * step, end: b.start + (i + 1) * step }));
+  });
+
+const Visual: React.FC<{ beat: Beat; index: number; spec: ReelSpec }> = ({ beat, index, spec }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const len = beat.dur * fps;
+  const zoom = interpolate(frame, [0, len], [1.0, 1.12]);
+  const panX = interpolate(frame, [0, len], index % 2 ? [-20, 20] : [20, -20]);
+  const fadeIn = interpolate(frame, [0, 4], [0, 1], { extrapolateRight: "clamp" });
+
+  if (beat.visual) {
+    const src = staticFile(beat.visual);
+    return (
+      <AbsoluteFill style={{ opacity: fadeIn }}>
+        {isVideo(beat.visual) ? (
+          <OffthreadVideo src={src} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : (
+          <Img
+            src={src}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `scale(${zoom}) translateX(${panX}px)`,
+            }}
+          />
+        )}
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 35%, rgba(0,0,0,.55))" }} />
+      </AbsoluteFill>
+    );
+  }
+
+  // Fallback: animated gradient, a different angle every beat so the frame changes.
+  const [a, b] = spec.background ?? ["#111827", "#4c1d95"];
+  const angle = 140 + index * 37 + frame * 0.4;
+  return <AbsoluteFill style={{ background: `linear-gradient(${angle}deg, ${a}, ${b})`, opacity: fadeIn }} />;
+};
+
+const Card: React.FC<{ text: string; accent: string; hook: boolean }> = ({ text, accent, hook }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // The hook card is up at frame 1 (no entrance), the rest pop in.
+  const s = hook ? 1 : spring({ frame, fps, config: { damping: 14, mass: 0.6 } });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: SAFE.top + 120,
+        left: SAFE.left,
+        right: SAFE.right,
+        transform: `scale(${0.85 + 0.15 * s})`,
+        opacity: s,
+        transformOrigin: "left center",
+      }}
+    >
+      <span
+        style={{
+          fontFamily: FONT,
+          fontWeight: 900,
+          fontSize: hook ? 104 : 88,
+          lineHeight: 1.05,
+          color: "#111",
+          background: accent,
+          padding: "10px 22px",
+          boxDecorationBreak: "clone",
+          WebkitBoxDecorationBreak: "clone",
+          textTransform: "uppercase",
+        }}
+      >
+        {text}
+      </span>
+    </div>
+  );
+};
+
+const Captions: React.FC<{ words: Word[]; accent: string }> = ({ words, accent }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const i = words.findIndex((w) => t >= w.start && t < w.end);
+  if (i < 0) return null;
+  // Groups of up to 3 words that never cross the end of a sentence.
+  let chunkStart = 0;
+  for (let k = 0, n = 0; k <= i; k++, n++) {
+    if (n === 3 || (k > 0 && /[.!?:]$/.test(words[k - 1].w))) {
+      chunkStart = k;
+      n = 0;
+    }
+  }
+  let chunkEnd = chunkStart;
+  while (chunkEnd < words.length && chunkEnd - chunkStart < 3) {
+    chunkEnd++;
+    if (/[.!?:]$/.test(words[chunkEnd - 1].w)) break;
+  }
+  const chunk = words.slice(chunkStart, chunkEnd);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: SAFE.bottom - 260,
+        left: SAFE.left,
+        right: SAFE.right,
+        textAlign: "center",
+        fontFamily: FONT,
+        fontWeight: 800,
+        fontSize: 72,
+        lineHeight: 1.15,
+        color: "white",
+        textShadow: "0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9)",
+      }}
+    >
+      {chunk.map((w, k) => (
+        <span key={k} style={{ color: chunkStart + k === i ? accent : "white", marginRight: 18 }}>
+          {w.w}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+export const Reel: React.FC<{ spec: ReelSpec }> = ({ spec }) => {
+  const { fps } = useVideoConfig();
+  const accent = spec.accent ?? "#FFD400";
+  const words = spec.words?.length ? spec.words : wordsFromBeats(spec.beats);
+  return (
+    <AbsoluteFill style={{ background: "black" }}>
+      {spec.beats.map((b, i) => (
+        <Sequence key={i} from={Math.round(b.start * fps)} durationInFrames={Math.max(1, Math.round(b.dur * fps))}>
+          <Visual beat={b} index={i} spec={spec} />
+          {b.card ? <Card text={b.card} accent={accent} hook={i === 0} /> : null}
+        </Sequence>
+      ))}
+      {spec.captions !== false ? <Captions words={words} accent={accent} /> : null}
+      {spec.audio ? <Audio src={staticFile(spec.audio)} /> : null}
+      {spec.music ? <Audio src={staticFile(spec.music)} volume={spec.musicVolume ?? 0.12} /> : null}
+    </AbsoluteFill>
+  );
+};

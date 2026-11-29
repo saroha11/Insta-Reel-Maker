@@ -1,0 +1,65 @@
+{
+  "fps": 30,
+  "accent": "#FFD400",
+  "captions": true,
+  "audio": null,
+  "music": null,
+  "beats": [
+    {
+      "text": "Proposals used to take me five hours.",
+      "card": "5 HOURS -> 20 MIN",
+      "prompt": "exhausted freelancer at a laptop at 2am, moody blue light, cinematic",
+      "start": 0.0,
+      "dur": 2.7
+    },
+    {
+      "text": "Now it takes twenty minutes.",
+      "card": "20 MINUTES",
+      "prompt": "clock spinning fast on a clean desk, bright morning light",
+      "start": 2.7,
+      "dur": 1.97
+    },
+    {
+      "text": "Here is the one template I use.",
+      "card": "THE TEMPLATE",
+      "prompt": "single sheet of paper glowing on a dark desk, top-down",
+      "start": 4.67,
+      "dur": 2.7
+    },
+    {
+      "text": "Section one: the problem in their words.",
+      "card": "1. THEIR PROBLEM",
+      "prompt": "client talking on a video call, notes being written",
+      "start": 7.37,
+      "dur": 2.7
+    },
+    {
+      "text": "Section two: three options with prices.",
+      "card": "2. THREE OPTIONS",
+      "prompt": "three price cards side by side, minimal studio",
+      "start": 10.07,
+      "dur": 2.33
+    },
+    {
+      "text": "Section three: one next step.",
+      "card": "3. ONE NEXT STEP",
+      "prompt": "hand pressing a single green button, close up",
+      "start": 12.4,
+      "dur": 1.97
+    },
+    {
+      "text": "That is it. Twenty minutes.",
+      "card": "20 MIN. DONE.",
+      "prompt": "freelancer closing laptop and smiling, golden hour",
+      "start": 14.37,
+      "dur": 1.97
+    },
+    {
+      "text": "Comment TEMPLATE and I will send it.",
+      "card": "COMMENT \"TEMPLATE\"",
+      "prompt": "phone screen with comment notifications popping up",
+      "start": 16.34,
+      "dur": 2.7
+    }
+  ]
+}

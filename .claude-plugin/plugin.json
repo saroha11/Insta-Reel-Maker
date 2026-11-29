@@ -1,0 +1,7 @@
+{
+  "name": "insta-reel-maker",
+  "description": "Make Instagram Reels end to end: scored hooks and scripts, a humanizer, OpenArt visuals, voiceover, word-synced captions, and a Remotion renderer that outputs the MP4.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": ["instagram", "reels", "video", "remotion", "openart"]
+}

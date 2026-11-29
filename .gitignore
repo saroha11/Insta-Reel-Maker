@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+node_modules/
+video/out/
+reels/*/out.mp4
+reels/*/voice.mp3
+.env
