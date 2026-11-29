@@ -11,6 +11,7 @@ Commands (each works on one reel folder, e.g. reels/proposal-time):
   attach   <dir>                            link beat01.png / beat02.mp4 ... into reel.json
   voice    <dir> [--voice ID]               ElevenLabs voiceover + exact word timings
   captions <dir> [--audio voice.mp3]        word timings from your own recording (faster-whisper)
+  cut      <dir>                            cut your own footage ("clip: raw/IMG_1.MOV@3.5") to beat length
   render   <dir>                            render out.mp4 with Remotion
   check    <dir>                            show what's done and what's missing
 
@@ -19,6 +20,8 @@ Script format, one beat per line, extra fields after a "|":
   Proposals used to take me five hours. | card: 5 HOURS -> 20 MIN | prompt: tired freelancer at 2am desk, cinematic
   Now it takes twenty minutes. | card: 20 MINUTES | visual: beat02.mp4
 
+"clip" uses your own footage: file (relative to the reel folder) @ start second,
+cut to the beat's exact length by `cut` (run it after `voice`, so lengths are final).
 Only the spoken line is required. "card" is the on-screen text (6 words max),
 "prompt" is what OpenArt should generate for that beat, "visual" is a file you
 already have in the reel folder.
@@ -63,7 +66,7 @@ def parse_script(text):
         for p in parts[1:]:
             k, _, v = p.partition(":")
             k = k.strip().lower()
-            if k in ("card", "visual", "prompt") and v.strip():
+            if k in ("card", "visual", "prompt", "clip") and v.strip():
                 beat[k] = v.strip()
         beats.append(beat)
     if not beats:
@@ -204,6 +207,30 @@ def cmd_captions(a):
     print(f"{len(words)} words timed from {a.audio}, beats re-timed")
 
 
+def cmd_cut(a):
+    d = Path(a.dir)
+    spec = load(d)
+    n = 0
+    for i, b in enumerate(spec["beats"], 1):
+        if not b.get("clip"):
+            continue
+        src, _, start = b["clip"].partition("@")
+        if not (d / src).exists():
+            sys.exit(f"beat {i}: clip not found: {src}")
+        out = f"beat{i:02d}.mp4"
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30"
+        subprocess.run(
+            ["ffmpeg", "-loglevel", "error", "-y", "-ss", start or "0", "-i", str(d / src),
+             "-t", f"{b['dur'] + 0.3:.2f}", "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
+             "-crf", "18", "-pix_fmt", "yuv420p", str(d / out)],
+            check=True,
+        )
+        b["visual"] = out
+        n += 1
+    save(d, spec)
+    print(f"cut {n} clips to beat length")
+
+
 def cmd_render(a):
     if not (VIDEO / "node_modules").exists():
         subprocess.run(["npm", "install", "--no-audit", "--no-fund"], cwd=VIDEO, check=True)
@@ -234,6 +261,7 @@ def main():
     s.add_argument("--voice", default=os.environ.get("ELEVENLABS_VOICE_ID", "TX3LPaxmHKxFdv7VOQHJ"))
     s.add_argument("--model", default="eleven_multilingual_v2")
     s = sub.add_parser("captions"); s.add_argument("dir"); s.add_argument("--audio", default="voice.mp3"); s.add_argument("--model", default="small")
+    s = sub.add_parser("cut"); s.add_argument("dir")
     s = sub.add_parser("render"); s.add_argument("dir")
     s = sub.add_parser("check"); s.add_argument("dir")
     a = p.parse_args()

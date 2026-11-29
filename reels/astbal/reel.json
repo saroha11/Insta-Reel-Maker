@@ -1,0 +1,451 @@
+{
+  "fps": 30,
+  "accent": "#FFD400",
+  "captions": true,
+  "audio": "voice.mp3",
+  "music": null,
+  "beats": [
+    {
+      "text": "This is where the city noise ends.",
+      "card": "ESCAPE THE CITY",
+      "clip": "raw/IMG_4360.MOV@3.5",
+      "start": 0.0,
+      "dur": 2.52,
+      "visual": "beat01.mp4"
+    },
+    {
+      "text": "Open fields, as far as you can see.",
+      "card": "OPEN FIELDS",
+      "clip": "raw/IMG_4365.MOV@17",
+      "start": 2.52,
+      "dur": 2.7,
+      "visual": "beat02.mp4"
+    },
+    {
+      "text": "A fruit orchard to walk through.",
+      "card": "OUR ORCHARD",
+      "clip": "raw/IMG_4349.MOV@6",
+      "start": 5.22,
+      "dur": 2.05,
+      "visual": "beat03.mp4"
+    },
+    {
+      "text": "Horses waiting to meet you.",
+      "card": "MEET THE HORSES",
+      "clip": "raw/IMG_4362.MOV@13.2",
+      "start": 7.27,
+      "dur": 2.13,
+      "visual": "beat04.mp4"
+    },
+    {
+      "text": "An arena to learn the saddle.",
+      "card": "RIDING ARENA",
+      "clip": "raw/IMG_4350.MOV@1",
+      "start": 9.4,
+      "dur": 2.26,
+      "visual": "beat05.mp4"
+    },
+    {
+      "text": "Flower paths and a little cottage.",
+      "card": "GARDEN COTTAGE",
+      "clip": "raw/IMG_4363.MOV@24",
+      "start": 11.66,
+      "dur": 3.07,
+      "visual": "beat06.mp4"
+    },
+    {
+      "text": "A cosy room to slow down.",
+      "card": "SLOW DOWN HERE",
+      "clip": "raw/IMG_4352.MOV@1",
+      "start": 14.73,
+      "dur": 2.28,
+      "visual": "beat07.mp4"
+    },
+    {
+      "text": "And when the sun goes down, the farm lights up.",
+      "card": "AFTER DARK",
+      "clip": "raw/IMG_4366.MOV@3",
+      "start": 17.01,
+      "dur": 3.3,
+      "visual": "beat08.mp4"
+    },
+    {
+      "text": "No hour of life is wasted that is spent in the saddle.",
+      "card": "ASTBAL",
+      "clip": "raw/IMG_4361.MOV@0",
+      "start": 20.31,
+      "dur": 3.48,
+      "visual": "beat09.mp4"
+    },
+    {
+      "text": "Follow Astbal for more farm life.",
+      "card": "FOLLOW ASTBAL",
+      "clip": "raw/IMG_4366.MOV@22",
+      "start": 23.79,
+      "dur": 2.66,
+      "visual": "beat10.mp4"
+    }
+  ],
+  "words": [
+    {
+      "w": "This",
+      "start": 0.0,
+      "end": 0.209
+    },
+    {
+      "w": "is",
+      "start": 0.255,
+      "end": 0.325
+    },
+    {
+      "w": "where",
+      "start": 0.36,
+      "end": 0.511
+    },
+    {
+      "w": "the",
+      "start": 0.546,
+      "end": 0.615
+    },
+    {
+      "w": "city",
+      "start": 0.662,
+      "end": 0.882
+    },
+    {
+      "w": "noise",
+      "start": 0.952,
+      "end": 1.231
+    },
+    {
+      "w": "ends.",
+      "start": 1.265,
+      "end": 1.707
+    },
+    {
+      "w": "Open",
+      "start": 2.519,
+      "end": 2.786
+    },
+    {
+      "w": "fields,",
+      "start": 2.856,
+      "end": 3.379
+    },
+    {
+      "w": "as",
+      "start": 3.413,
+      "end": 3.541
+    },
+    {
+      "w": "far",
+      "start": 3.599,
+      "end": 3.75
+    },
+    {
+      "w": "as",
+      "start": 3.785,
+      "end": 3.843
+    },
+    {
+      "w": "you",
+      "start": 3.878,
+      "end": 3.947
+    },
+    {
+      "w": "can",
+      "start": 3.994,
+      "end": 4.11
+    },
+    {
+      "w": "see.",
+      "start": 4.168,
+      "end": 4.528
+    },
+    {
+      "w": "A",
+      "start": 5.224,
+      "end": 5.306
+    },
+    {
+      "w": "fruit",
+      "start": 5.375,
+      "end": 5.596
+    },
+    {
+      "w": "orchard",
+      "start": 5.642,
+      "end": 5.921
+    },
+    {
+      "w": "to",
+      "start": 5.956,
+      "end": 6.002
+    },
+    {
+      "w": "walk",
+      "start": 6.06,
+      "end": 6.235
+    },
+    {
+      "w": "through.",
+      "start": 6.281,
+      "end": 6.664
+    },
+    {
+      "w": "Horses",
+      "start": 7.268,
+      "end": 7.651
+    },
+    {
+      "w": "waiting",
+      "start": 7.697,
+      "end": 7.93
+    },
+    {
+      "w": "to",
+      "start": 7.964,
+      "end": 8.011
+    },
+    {
+      "w": "meet",
+      "start": 8.057,
+      "end": 8.231
+    },
+    {
+      "w": "you.",
+      "start": 8.278,
+      "end": 8.591
+    },
+    {
+      "w": "An",
+      "start": 9.404,
+      "end": 9.555
+    },
+    {
+      "w": "arena",
+      "start": 9.601,
+      "end": 9.892
+    },
+    {
+      "w": "to",
+      "start": 9.95,
+      "end": 10.019
+    },
+    {
+      "w": "learn",
+      "start": 10.077,
+      "end": 10.252
+    },
+    {
+      "w": "the",
+      "start": 10.286,
+      "end": 10.356
+    },
+    {
+      "w": "saddle.",
+      "start": 10.403,
+      "end": 10.96
+    },
+    {
+      "w": "Flower",
+      "start": 11.656,
+      "end": 12.028
+    },
+    {
+      "w": "paths",
+      "start": 12.098,
+      "end": 12.527
+    },
+    {
+      "w": "and",
+      "start": 12.852,
+      "end": 13.05
+    },
+    {
+      "w": "a",
+      "start": 13.108,
+      "end": 13.131
+    },
+    {
+      "w": "little",
+      "start": 13.166,
+      "end": 13.375
+    },
+    {
+      "w": "cottage.",
+      "start": 13.41,
+      "end": 14.036
+    },
+    {
+      "w": "A",
+      "start": 14.733,
+      "end": 14.814
+    },
+    {
+      "w": "cosy",
+      "start": 14.896,
+      "end": 15.209
+    },
+    {
+      "w": "room",
+      "start": 15.267,
+      "end": 15.441
+    },
+    {
+      "w": "to",
+      "start": 15.488,
+      "end": 15.546
+    },
+    {
+      "w": "slow",
+      "start": 15.592,
+      "end": 15.813
+    },
+    {
+      "w": "down.",
+      "start": 15.871,
+      "end": 16.312
+    },
+    {
+      "w": "And",
+      "start": 17.009,
+      "end": 17.16
+    },
+    {
+      "w": "when",
+      "start": 17.218,
+      "end": 17.346
+    },
+    {
+      "w": "the",
+      "start": 17.38,
+      "end": 17.45
+    },
+    {
+      "w": "sun",
+      "start": 17.497,
+      "end": 17.694
+    },
+    {
+      "w": "goes",
+      "start": 17.752,
+      "end": 17.984
+    },
+    {
+      "w": "down,",
+      "start": 18.042,
+      "end": 18.425
+    },
+    {
+      "w": "the",
+      "start": 18.541,
+      "end": 18.646
+    },
+    {
+      "w": "farm",
+      "start": 18.716,
+      "end": 18.983
+    },
+    {
+      "w": "lights",
+      "start": 19.029,
+      "end": 19.261
+    },
+    {
+      "w": "up.",
+      "start": 19.319,
+      "end": 19.61
+    },
+    {
+      "w": "No",
+      "start": 20.306,
+      "end": 20.492
+    },
+    {
+      "w": "hour",
+      "start": 20.585,
+      "end": 20.852
+    },
+    {
+      "w": "of",
+      "start": 20.921,
+      "end": 20.98
+    },
+    {
+      "w": "life",
+      "start": 21.049,
+      "end": 21.258
+    },
+    {
+      "w": "is",
+      "start": 21.293,
+      "end": 21.374
+    },
+    {
+      "w": "wasted",
+      "start": 21.456,
+      "end": 21.815
+    },
+    {
+      "w": "that",
+      "start": 21.85,
+      "end": 21.955
+    },
+    {
+      "w": "is",
+      "start": 22.001,
+      "end": 22.071
+    },
+    {
+      "w": "spent",
+      "start": 22.106,
+      "end": 22.373
+    },
+    {
+      "w": "in",
+      "start": 22.419,
+      "end": 22.477
+    },
+    {
+      "w": "the",
+      "start": 22.512,
+      "end": 22.582
+    },
+    {
+      "w": "saddle.",
+      "start": 22.617,
+      "end": 23.093
+    },
+    {
+      "w": "Follow",
+      "start": 23.789,
+      "end": 24.114
+    },
+    {
+      "w": "Astbal",
+      "start": 24.184,
+      "end": 24.683
+    },
+    {
+      "w": "for",
+      "start": 24.753,
+      "end": 24.88
+    },
+    {
+      "w": "more",
+      "start": 24.962,
+      "end": 25.182
+    },
+    {
+      "w": "farm",
+      "start": 25.252,
+      "end": 25.484
+    },
+    {
+      "w": "life.",
+      "start": 25.531,
+      "end": 26.146
+    }
+  ]
+}
