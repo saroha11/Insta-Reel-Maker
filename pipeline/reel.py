@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -156,8 +157,11 @@ def cmd_voice(a):
         data=json.dumps({"text": text, "model_id": a.model}).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=180) as r:
-        res = json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            res = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs error {e.code}: {e.read().decode(errors='replace')[:400]}")
     (d / "voice.mp3").write_bytes(base64.b64decode(res["audio_base64"]))
     al = res["alignment"]
     words, cur = [], None
