@@ -31,6 +31,7 @@ export type ReelSpec = {
   accent?: string;
   background?: [string, string];
   captions?: boolean;
+  cards?: boolean; // false = no on-screen title cards, subtitles only
   clipVolume?: number; // natural sound from your own clips, under the voice (0 = muted)
   map?: MapSpec;
   audioOffset?: number; // seconds of silence before the voiceover (gives the intro room)

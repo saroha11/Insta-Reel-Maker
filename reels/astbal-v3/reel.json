@@ -21599,5 +21599,6 @@
     "minutes": 61,
     "credit": "Map data © OpenStreetMap contributors"
   },
-  "audioOffset": 1.6
+  "audioOffset": 1.6,
+  "cards": false
 }

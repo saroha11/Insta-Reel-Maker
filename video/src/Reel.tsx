@@ -178,13 +178,14 @@ const Captions: React.FC<{ words: Word[]; accent: string; hideIn?: Beat[] }> = (
     <div
       style={{
         position: "absolute",
-        top: SAFE.bottom - 260,
+        // Subtitle position: bottom of the safe area, just above Instagram's caption/UI.
+        bottom: 1920 - SAFE.bottom - 40,
         left: SAFE.left,
-        right: SAFE.right,
+        right: SAFE.left,
         textAlign: "center",
         fontFamily: FONT,
         fontWeight: 800,
-        fontSize: 72,
+        fontSize: 62,
         lineHeight: 1.15,
         color: "white",
         textShadow: "0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9)",
@@ -209,7 +210,7 @@ export const Reel: React.FC<{ spec: ReelSpec }> = ({ spec }) => {
         <Sequence key={i} from={Math.round(b.start * fps)} durationInFrames={Math.max(1, Math.round(b.dur * fps))}>
           <Visual beat={b} index={i} spec={spec} />
           {b.doorsImage ? <Doors image={b.doorsImage} /> : null}
-          {b.card ? <Card text={b.card} accent={accent} hook={i === 0} beatFrames={Math.round(b.dur * fps)} /> : null}
+          {b.card && spec.cards !== false ? <Card text={b.card} accent={accent} hook={i === 0} beatFrames={Math.round(b.dur * fps)} /> : null}
         </Sequence>
       ))}
       {spec.captions !== false ? <Captions words={words} accent={accent} hideIn={spec.beats.filter((b) => b.map)} /> : null}
