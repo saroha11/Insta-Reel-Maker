@@ -1,0 +1,499 @@
+{
+  "fps": 30,
+  "accent": "#FFD400",
+  "captions": true,
+  "audio": "voice.mp3",
+  "music": null,
+  "beats": [
+    {
+      "text": "Your own private farm, one hour from Delhi.",
+      "card": "1 HOUR FROM DELHI",
+      "clip": "raw/IMG_4360.MOV@3.5",
+      "start": 0.0,
+      "dur": 3.41,
+      "visual": "beat01.mp4"
+    },
+    {
+      "text": "Start early with a walk through the fields.",
+      "card": "MORNING FIELD WALKS",
+      "clip": "raw/IMG_4360.MOV@13",
+      "start": 3.41,
+      "dur": 2.48,
+      "visual": "beat02.mp4"
+    },
+    {
+      "text": "Then ride with Arya and Calypso King.",
+      "card": "MEET ARYA & CALYPSO KING",
+      "clip": "raw/IMG_4362.MOV@13.2",
+      "start": 5.89,
+      "dur": 2.96,
+      "visual": "beat03.mp4"
+    },
+    {
+      "text": "Lessons in a proper riding arena.",
+      "card": "RIDING LESSONS",
+      "clip": "raw/IMG_4350.MOV@1",
+      "start": 8.85,
+      "dur": 2.56,
+      "visual": "beat04.mp4"
+    },
+    {
+      "text": "Pick guavas straight from the tree.",
+      "card": "PICK YOUR OWN GUAVAS",
+      "clip": "raw/IMG_4349.MOV@6",
+      "start": 11.41,
+      "dur": 2.97,
+      "visual": "beat05.mp4"
+    },
+    {
+      "text": "Try a pottery lesson and real local food.",
+      "card": "POTTERY + LOCAL FOOD",
+      "clip": "raw/IMG_4363.MOV@20",
+      "start": 14.38,
+      "dur": 3.41,
+      "visual": "beat06.mp4"
+    },
+    {
+      "text": "Stay in a cosy container house.",
+      "card": "CONTAINER HOUSE STAY",
+      "clip": "raw/IMG_4363.MOV@25",
+      "start": 17.79,
+      "dur": 2.06,
+      "visual": "beat07.mp4"
+    },
+    {
+      "text": "Only your group. Nobody else.",
+      "card": "ONE GROUP AT A TIME",
+      "clip": "raw/IMG_4352.MOV@1",
+      "start": 19.85,
+      "dur": 2.55,
+      "visual": "beat08.mp4"
+    },
+    {
+      "text": "At night, the whole farm lights up.",
+      "card": "AFTER DARK",
+      "clip": "raw/IMG_4366.MOV@3",
+      "start": 22.4,
+      "dur": 2.49,
+      "visual": "beat09.mp4"
+    },
+    {
+      "text": "No hour of life is wasted that is spent in the saddle.",
+      "card": "ASTBAL",
+      "clip": "raw/IMG_4361.MOV@0",
+      "start": 24.89,
+      "dur": 3.8,
+      "visual": "beat10.mp4"
+    },
+    {
+      "text": "Book your weekend at astbal dot in.",
+      "card": "BOOK: ASTBAL.IN",
+      "clip": "raw/IMG_4366.MOV@22",
+      "start": 28.69,
+      "dur": 2.63,
+      "visual": "beat11.mp4"
+    }
+  ],
+  "words": [
+    {
+      "w": "Your",
+      "start": 0.0,
+      "end": 0.221
+    },
+    {
+      "w": "own",
+      "start": 0.267,
+      "end": 0.383
+    },
+    {
+      "w": "private",
+      "start": 0.43,
+      "end": 0.755
+    },
+    {
+      "w": "farm,",
+      "start": 0.789,
+      "end": 1.219
+    },
+    {
+      "w": "one",
+      "start": 1.393,
+      "end": 1.602
+    },
+    {
+      "w": "hour",
+      "start": 1.625,
+      "end": 1.823
+    },
+    {
+      "w": "from",
+      "start": 1.881,
+      "end": 2.02
+    },
+    {
+      "w": "Delhi.",
+      "start": 2.09,
+      "end": 2.601
+    },
+    {
+      "w": "Start",
+      "start": 3.413,
+      "end": 3.704
+    },
+    {
+      "w": "early",
+      "start": 3.75,
+      "end": 3.982
+    },
+    {
+      "w": "with",
+      "start": 4.017,
+      "end": 4.122
+    },
+    {
+      "w": "a",
+      "start": 4.156,
+      "end": 4.191
+    },
+    {
+      "w": "walk",
+      "start": 4.261,
+      "end": 4.458
+    },
+    {
+      "w": "through",
+      "start": 4.505,
+      "end": 4.667
+    },
+    {
+      "w": "the",
+      "start": 4.69,
+      "end": 4.76
+    },
+    {
+      "w": "fields.",
+      "start": 4.795,
+      "end": 5.375
+    },
+    {
+      "w": "Then",
+      "start": 5.886,
+      "end": 6.072
+    },
+    {
+      "w": "ride",
+      "start": 6.153,
+      "end": 6.385
+    },
+    {
+      "w": "with",
+      "start": 6.409,
+      "end": 6.536
+    },
+    {
+      "w": "Arya",
+      "start": 6.606,
+      "end": 6.989
+    },
+    {
+      "w": "and",
+      "start": 7.059,
+      "end": 7.163
+    },
+    {
+      "w": "Calypso",
+      "start": 7.233,
+      "end": 7.651
+    },
+    {
+      "w": "King.",
+      "start": 7.721,
+      "end": 8.15
+    },
+    {
+      "w": "Lessons",
+      "start": 8.847,
+      "end": 9.218
+    },
+    {
+      "w": "in",
+      "start": 9.253,
+      "end": 9.311
+    },
+    {
+      "w": "a",
+      "start": 9.346,
+      "end": 9.369
+    },
+    {
+      "w": "proper",
+      "start": 9.416,
+      "end": 9.706
+    },
+    {
+      "w": "riding",
+      "start": 9.776,
+      "end": 10.054
+    },
+    {
+      "w": "arena.",
+      "start": 10.089,
+      "end": 10.6
+    },
+    {
+      "w": "Pick",
+      "start": 11.413,
+      "end": 11.633
+    },
+    {
+      "w": "guavas",
+      "start": 11.726,
+      "end": 12.26
+    },
+    {
+      "w": "straight",
+      "start": 12.411,
+      "end": 12.725
+    },
+    {
+      "w": "from",
+      "start": 12.759,
+      "end": 12.875
+    },
+    {
+      "w": "the",
+      "start": 12.91,
+      "end": 12.98
+    },
+    {
+      "w": "tree.",
+      "start": 13.015,
+      "end": 13.433
+    },
+    {
+      "w": "Try",
+      "start": 14.385,
+      "end": 14.605
+    },
+    {
+      "w": "a",
+      "start": 14.663,
+      "end": 14.687
+    },
+    {
+      "w": "pottery",
+      "start": 14.745,
+      "end": 15.105
+    },
+    {
+      "w": "lesson",
+      "start": 15.163,
+      "end": 15.499
+    },
+    {
+      "w": "and",
+      "start": 15.569,
+      "end": 15.673
+    },
+    {
+      "w": "real",
+      "start": 15.766,
+      "end": 15.987
+    },
+    {
+      "w": "local",
+      "start": 16.045,
+      "end": 16.324
+    },
+    {
+      "w": "food.",
+      "start": 16.405,
+      "end": 16.834
+    },
+    {
+      "w": "Stay",
+      "start": 17.786,
+      "end": 18.053
+    },
+    {
+      "w": "in",
+      "start": 18.088,
+      "end": 18.146
+    },
+    {
+      "w": "a",
+      "start": 18.181,
+      "end": 18.204
+    },
+    {
+      "w": "cosy",
+      "start": 18.262,
+      "end": 18.576
+    },
+    {
+      "w": "container",
+      "start": 18.634,
+      "end": 19.04
+    },
+    {
+      "w": "house.",
+      "start": 19.098,
+      "end": 19.528
+    },
+    {
+      "w": "Only",
+      "start": 19.853,
+      "end": 20.108
+    },
+    {
+      "w": "your",
+      "start": 20.143,
+      "end": 20.259
+    },
+    {
+      "w": "group.",
+      "start": 20.294,
+      "end": 20.689
+    },
+    {
+      "w": "Nobody",
+      "start": 20.898,
+      "end": 21.235
+    },
+    {
+      "w": "else.",
+      "start": 21.293,
+      "end": 21.699
+    },
+    {
+      "w": "At",
+      "start": 22.396,
+      "end": 22.558
+    },
+    {
+      "w": "night,",
+      "start": 22.628,
+      "end": 22.953
+    },
+    {
+      "w": "the",
+      "start": 22.999,
+      "end": 23.115
+    },
+    {
+      "w": "whole",
+      "start": 23.173,
+      "end": 23.406
+    },
+    {
+      "w": "farm",
+      "start": 23.452,
+      "end": 23.673
+    },
+    {
+      "w": "lights",
+      "start": 23.719,
+      "end": 23.94
+    },
+    {
+      "w": "up.",
+      "start": 23.998,
+      "end": 24.288
+    },
+    {
+      "w": "No",
+      "start": 24.892,
+      "end": 25.043
+    },
+    {
+      "w": "hour",
+      "start": 25.124,
+      "end": 25.344
+    },
+    {
+      "w": "of",
+      "start": 25.403,
+      "end": 25.461
+    },
+    {
+      "w": "life",
+      "start": 25.519,
+      "end": 25.704
+    },
+    {
+      "w": "is",
+      "start": 25.739,
+      "end": 25.82
+    },
+    {
+      "w": "wasted",
+      "start": 25.89,
+      "end": 26.238
+    },
+    {
+      "w": "that",
+      "start": 26.273,
+      "end": 26.389
+    },
+    {
+      "w": "is",
+      "start": 26.436,
+      "end": 26.494
+    },
+    {
+      "w": "spent",
+      "start": 26.54,
+      "end": 26.819
+    },
+    {
+      "w": "in",
+      "start": 26.865,
+      "end": 26.935
+    },
+    {
+      "w": "the",
+      "start": 26.97,
+      "end": 27.04
+    },
+    {
+      "w": "saddle.",
+      "start": 27.086,
+      "end": 27.574
+    },
+    {
+      "w": "Book",
+      "start": 28.688,
+      "end": 28.886
+    },
+    {
+      "w": "your",
+      "start": 28.932,
+      "end": 29.025
+    },
+    {
+      "w": "weekend",
+      "start": 29.071,
+      "end": 29.454
+    },
+    {
+      "w": "at",
+      "start": 29.512,
+      "end": 29.605
+    },
+    {
+      "w": "astbal",
+      "start": 29.675,
+      "end": 30.105
+    },
+    {
+      "w": "dot",
+      "start": 30.174,
+      "end": 30.395
+    },
+    {
+      "w": "in.",
+      "start": 30.464,
+      "end": 31.022
+    }
+  ]
+}
