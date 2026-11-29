@@ -231,7 +231,7 @@ def main():
     s = sub.add_parser("prompts"); s.add_argument("dir")
     s = sub.add_parser("attach"); s.add_argument("dir")
     s = sub.add_parser("voice"); s.add_argument("dir")
-    s.add_argument("--voice", default=os.environ.get("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM"))
+    s.add_argument("--voice", default=os.environ.get("ELEVENLABS_VOICE_ID", "TX3LPaxmHKxFdv7VOQHJ"))
     s.add_argument("--model", default="eleven_multilingual_v2")
     s = sub.add_parser("captions"); s.add_argument("dir"); s.add_argument("--audio", default="voice.mp3"); s.add_argument("--model", default="small")
     s = sub.add_parser("render"); s.add_argument("dir")
